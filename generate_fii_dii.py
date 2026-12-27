@@ -89,7 +89,7 @@ def build_summary(history):
     if not sorted_dates:
         raise RuntimeError("No participant OI history available.")
 
-    # Last 5 trading sessions, newest first
+    # Last 5 operational trading sessions, newest first
     recent_dates = sorted_dates[-5:][::-1]
     recent = []
     for d in recent_dates:
@@ -102,25 +102,34 @@ def build_summary(history):
             entry["participants"][p] = {**cur, "netChg": net_chg}
         recent.append(entry)
 
-    # Historical extremes across full stored history
+    # Historical Min & Max for both Long and Short (contracts and %)
     ranges = {}
     for p in PARTICIPANTS:
         series = [(d, history[d][p]) for d in sorted_dates if p in history[d]]
+
+        min_long_d, min_long_v = min(series, key=lambda x: x[1]["long"])
         max_long_d, max_long_v = max(series, key=lambda x: x[1]["long"])
+        min_short_d, min_short_v = min(series, key=lambda x: x[1]["short"])
         max_short_d, max_short_v = max(series, key=lambda x: x[1]["short"])
-        max_net_d, max_net_v = max(series, key=lambda x: x[1]["net"])
+
         min_net_d, min_net_v = min(series, key=lambda x: x[1]["net"])
+        max_net_d, max_net_v = max(series, key=lambda x: x[1]["net"])
+
         min_lpct_d, min_lpct_v = min(series, key=lambda x: x[1]["longPct"])
         max_lpct_d, max_lpct_v = max(series, key=lambda x: x[1]["longPct"])
+        min_spct_d, min_spct_v = min(series, key=lambda x: x[1]["shortPct"])
         max_spct_d, max_spct_v = max(series, key=lambda x: x[1]["shortPct"])
 
         ranges[p] = {
+            "minLong": {"val": min_long_v["long"], "date": min_long_d},
             "maxLong": {"val": max_long_v["long"], "date": max_long_d},
+            "minShort": {"val": min_short_v["short"], "date": min_short_d},
             "maxShort": {"val": max_short_v["short"], "date": max_short_d},
             "maxNetLong": {"val": max_net_v["net"], "date": max_net_d},
             "maxNetShort": {"val": min_net_v["net"], "date": min_net_d},
             "minLongPct": {"val": min_lpct_v["longPct"], "date": min_lpct_d},
             "maxLongPct": {"val": max_lpct_v["longPct"], "date": max_lpct_d},
+            "minShortPct": {"val": min_spct_v["shortPct"], "date": min_spct_d},
             "maxShortPct": {"val": max_spct_v["shortPct"], "date": max_spct_d},
         }
 
@@ -164,15 +173,15 @@ def main():
         print("Warning: No participant OI data fetched from NSE; skipping write.", flush=True)
         return
 
-    if fetched > 0 or not os.path.exists(OUTPUT_FILE):
+    # Always rebuild OUTPUT_FILE so schema updates (e.g. minLong/minShort) apply immediately
+    if fetched > 0 or not os.path.exists(HISTORY_FILE):
         with open(HISTORY_FILE, "w") as f:
             json.dump(history, f, separators=(",", ":"))
-        summary = build_summary(history)
-        with open(OUTPUT_FILE, "w") as f:
-            json.dump(summary, f, indent=2)
-        print(f"Saved {len(history)} total sessions ({fetched} new).", flush=True)
-    else:
-        print("No new NSE trading session available yet.", flush=True)
+
+    summary = build_summary(history)
+    with open(OUTPUT_FILE, "w") as f:
+        json.dump(summary, f, indent=2)
+    print(f"Saved {len(history)} total sessions ({fetched} new).", flush=True)
 
 
 if __name__ == "__main__":
