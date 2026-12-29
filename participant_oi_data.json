@@ -1,9 +1,46 @@
 {
-  "lastUpdated": "2026-12-28T23:02:42.457844+00:00",
-  "latestDate": "2026-12-28",
+  "lastUpdated": "2026-12-29T17:05:42.849329+00:00",
+  "latestDate": "2026-12-29",
   "historyFrom": "2024-12-27",
-  "totalSessions": 493,
+  "totalSessions": 494,
   "recent": [
+    {
+      "date": "2026-12-29",
+      "participants": {
+        "FII": {
+          "long": 32416,
+          "short": 117633,
+          "net": -85217,
+          "longPct": 21.6,
+          "shortPct": 78.4,
+          "netChg": 30786
+        },
+        "DII": {
+          "long": 35577,
+          "short": 28653,
+          "net": 6924,
+          "longPct": 55.4,
+          "shortPct": 44.6,
+          "netChg": -7185
+        },
+        "Pro": {
+          "long": 17517,
+          "short": 49621,
+          "net": -32104,
+          "longPct": 26.1,
+          "shortPct": 73.9,
+          "netChg": -13614
+        },
+        "Client": {
+          "long": 165015,
+          "short": 54618,
+          "net": 110397,
+          "longPct": 75.1,
+          "shortPct": 24.9,
+          "netChg": -9987
+        }
+      }
+    },
     {
       "date": "2026-12-28",
       "participants": {
@@ -151,43 +188,6 @@
           "netChg": 8285
         }
       }
-    },
-    {
-      "date": "2026-12-21",
-      "participants": {
-        "FII": {
-          "long": 45190,
-          "short": 145279,
-          "net": -100089,
-          "longPct": 23.7,
-          "shortPct": 76.3,
-          "netChg": -5144
-        },
-        "DII": {
-          "long": 42095,
-          "short": 28926,
-          "net": 13169,
-          "longPct": 59.3,
-          "shortPct": 40.7,
-          "netChg": -3829
-        },
-        "Pro": {
-          "long": 27227,
-          "short": 52385,
-          "net": -25158,
-          "longPct": 34.2,
-          "shortPct": 65.8,
-          "netChg": -4467
-        },
-        "Client": {
-          "long": 183229,
-          "short": 71151,
-          "net": 112078,
-          "longPct": 72.0,
-          "shortPct": 28.0,
-          "netChg": 13440
-        }
-      }
     }
   ],
   "ranges": {
@@ -235,8 +235,8 @@
     },
     "DII": {
       "minLong": {
-        "val": 36381,
-        "date": "2026-12-23"
+        "val": 35577,
+        "date": "2026-12-29"
       },
       "maxLong": {
         "val": 191808,
