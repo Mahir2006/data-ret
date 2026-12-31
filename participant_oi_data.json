@@ -1,9 +1,46 @@
 {
-  "lastUpdated": "2026-12-30T20:29:22.173358+00:00",
-  "latestDate": "2026-12-30",
+  "lastUpdated": "2026-12-31T17:06:54.637197+00:00",
+  "latestDate": "2026-12-31",
   "historyFrom": "2024-12-27",
-  "totalSessions": 495,
+  "totalSessions": 496,
   "recent": [
+    {
+      "date": "2026-12-31",
+      "participants": {
+        "FII": {
+          "long": 36515,
+          "short": 136004,
+          "net": -99489,
+          "longPct": 21.2,
+          "shortPct": 78.8,
+          "netChg": -8876
+        },
+        "DII": {
+          "long": 36917,
+          "short": 26166,
+          "net": 10751,
+          "longPct": 58.5,
+          "shortPct": 41.5,
+          "netChg": 2868
+        },
+        "Pro": {
+          "long": 22469,
+          "short": 49071,
+          "net": -26602,
+          "longPct": 31.4,
+          "shortPct": 68.6,
+          "netChg": 7201
+        },
+        "Client": {
+          "long": 172971,
+          "short": 57631,
+          "net": 115340,
+          "longPct": 75.0,
+          "shortPct": 25.0,
+          "netChg": -1193
+        }
+      }
+    },
     {
       "date": "2026-12-30",
       "participants": {
@@ -149,43 +186,6 @@
           "longPct": 73.8,
           "shortPct": 26.2,
           "netChg": 2492
-        }
-      }
-    },
-    {
-      "date": "2026-12-23",
-      "participants": {
-        "FII": {
-          "long": 56095,
-          "short": 162681,
-          "net": -106586,
-          "longPct": 25.6,
-          "shortPct": 74.4,
-          "netChg": -1916
-        },
-        "DII": {
-          "long": 36381,
-          "short": 29057,
-          "net": 7324,
-          "longPct": 55.6,
-          "shortPct": 44.4,
-          "netChg": -1189
-        },
-        "Pro": {
-          "long": 33883,
-          "short": 54010,
-          "net": -20127,
-          "longPct": 38.6,
-          "shortPct": 61.4,
-          "netChg": 4079
-        },
-        "Client": {
-          "long": 185377,
-          "short": 65988,
-          "net": 119389,
-          "longPct": 73.7,
-          "shortPct": 26.3,
-          "netChg": -974
         }
       }
     }
